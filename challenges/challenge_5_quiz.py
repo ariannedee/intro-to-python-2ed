@@ -16,12 +16,23 @@ category = 'Country that starts with V'
 
 guessed = []
 
-# 4 left
-guess = input(f"Enter a {category.lower()} (q to quit): ")
+while True:
+    num_left = len(answers) - len(guessed)
+    if num_left == 0:
+        print('Great job!')
+        break
 
-# Correct!
-# Already guessed
-# Try again
+    guess = input(f"Enter a {category.lower()} (q to quit): ")
+    if guess.lower() == 'q':
+        missed = ', '.join(answers)
+        print ('You Missed: ', missed)
+        break
 
-# Great job!
-# You missed: a, b, c, d
+    if guess in guessed:
+        print('Already guessed')
+    elif guess in answers:
+        print('Correct!')
+        guessed.append(guess)
+        answers.remove(guess)
+    else:
+        print('Try again')
