@@ -1,5 +1,6 @@
 temp = -12
 
+# Remove `elif` id you want to check every condition
 if temp <= 0:    # Must have 1
     print("It's freezing")
 elif temp < 18:  # Can have 0+
