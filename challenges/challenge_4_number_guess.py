@@ -17,11 +17,11 @@ def get_guess(answer):
         print('Lower')
     return False
 
-def play_game():
+def play_game(num_guesses ):
     answer = random.randint(1, 20)
     print("I'm thinking of a number between 1 and 20")
     win = False
-    for _ in range(3):
+    for _ in range(num_guesses):
         win = get_guess(answer)
         if win:
             break
@@ -29,8 +29,33 @@ def play_game():
     if win:
         print('You win!')
     else:
-        print('You lose!')
+        print(f'You lose! The number was  {answer}' )
 
 
-play_game()
+
+def play_game_while_loop (num_guesses ):
+    answer = random.randint(1, 20)
+    print("I'm thinking of a number between 1 and 20")
+    win = False
+    num_guesses_left = num_guesses
+    while num_guesses_left > 0:
+        suffix = '' if num_guesses_left == 1 else 'es'
+        print(f"You have {num_guesses_left} guess{suffix} left")
+
+        guess = get_guess(answer)
+        num_guesses_left -= 1
+
+        if guess == True:
+            win = True
+            break
+
+    if win:
+        print('You win!')
+    else:
+        print(f'You lose! The number was  {answer}' )
+
+
+num_guesses = 4
+# play_game(num_guesses)
+play_game_while_loop(num_guesses)
 
